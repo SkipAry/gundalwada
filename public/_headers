@@ -1,0 +1,33 @@
+# Cloudflare Pages cache rules.
+#
+# Added 7 Dec 2026, when the site moved off Appwrite Sites after the
+# project was blocked at account level.
+#
+# Why this file exists: 20MB of the 27MB build is five .mp4 files, and
+# the reels are 10MB and 6.6MB each. Without an explicit max-age the edge
+# revalidates them far more often than their content warrants — they have
+# not changed since they were shot. Everything below is content that is
+# either immutable by construction (hashed filenames) or effectively
+# frozen (footage, stills, fonts).
+#
+# The HTML is deliberately NOT cached long: it is how a new deploy
+# reaches people. Pages serves it with its own short-lived policy.
+
+# Next's build output is content-hashed — a change produces a new URL,
+# so the old one can be cached forever.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Footage and stills. Not hashed, so a year rather than "immutable":
+# replacing a reel in place should still propagate within a sane window.
+/video/*
+  Cache-Control: public, max-age=2592000
+
+/img/*
+  Cache-Control: public, max-age=2592000
+
+/brand/*
+  Cache-Control: public, max-age=2592000
+
+# No /fonts/ rule: the typefaces are bundled by next/font and land in
+# /_next/static/, which the immutable rule above already covers.
