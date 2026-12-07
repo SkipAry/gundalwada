@@ -1,0 +1,32 @@
+{
+  // Cloudflare Workers Static Assets config.
+  //
+  // Added 7 Dec 2026, moving off Appwrite Sites after the project was
+  // blocked at account level.
+  //
+  // There is deliberately no "main" here. A Worker with "assets" and no
+  // entry script is a static-assets-only deployment: Cloudflare serves
+  // the files in ./out directly from its edge and never boots a script.
+  // That is the right shape for this site, which is `output: "export"`
+  // in next.config.ts — a plain folder of HTML, images and video with
+  // nothing to execute.
+  //
+  // Do NOT add a Next.js adapter or "main" entry unless the site stops
+  // being a static export. The dashboard offers a Next.js preset that
+  // assumes a server-rendered app; it does not apply here.
+  "name": "gundalwada",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    "directory": "./out",
+
+    // next.config.ts sets trailingSlash: true, so every route is emitted
+    // as a directory with its own index.html. "auto-trailing-slash"
+    // matches that: /itihas resolves to /itihas/index.html, and the
+    // canonical URL keeps its slash rather than redirecting in a loop.
+    "html_handling": "auto-trailing-slash",
+
+    // Next's static export emits a 404.html even with no custom
+    // not-found page. Serving it beats Cloudflare's bare default.
+    "not_found_handling": "404-page"
+  }
+}
