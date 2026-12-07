@@ -42,8 +42,20 @@ export const site = {
   /** The main account (Wada 1). Wada 2 has its own, see `venues`. */
   instagram: "https://www.instagram.com/gundal_wada/" as string,
   instagramHandle: "@gundal_wada" as string,
-  /** Live domain: drives canonical URLs, OG tags, sitemap and schema. */
-  url: "https://gundalwada.com" as string,
+  /**
+   * Live domain: drives canonical URLs, OG tags, sitemap and schema.
+   *
+   * www, not the apex. Changed 7 Dec 2026 alongside the move to
+   * Cloudflare. Google had indexed the apex, so the apex now 301s to www
+   * via a Cloudflare Redirect Rule — a zone-level rule rather than a
+   * line in public/_redirects, because Workers static assets does not
+   * support domain-level redirects in that file.
+   *
+   * These two must agree. If the redirect direction is ever reversed,
+   * change this string in the same breath: a canonical tag pointing at a
+   * host that redirects elsewhere tells Google two different things.
+   */
+  url: "https://www.gundalwada.com" as string,
 
   /** Credit for the shoot photography, per permission granted. */
   photoCredit: "Gaurav Kumbhar",
